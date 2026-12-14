@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { profile } from "@/data/profile";
 
-export const metadata: Metadata = { title: "Contato" };
+type Props = { params: Promise<{ locale: string }> };
 
-export default function ContactPage() {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "contact" });
+  return { title: t("title") };
+}
+
+export default async function ContactPage({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "contact" });
+
   return (
     <main className="min-h-screen py-24 px-6 max-w-3xl mx-auto">
-      <p className="text-violet-400 font-mono text-sm mb-2">Vamos conversar</p>
-      <h1 className="text-4xl font-bold text-zinc-100 mb-4">Contato</h1>
-      <p className="text-zinc-400 mb-12 max-w-md leading-relaxed">
-        Estou disponível para novos projetos de design e frontend. Entre em contato por e-mail ou pelas redes sociais.
-      </p>
+      <p className="text-violet-400 font-mono text-sm mb-2">{t("subtitle")}</p>
+      <h1 className="text-4xl font-bold text-zinc-100 mb-12">{t("title")}</h1>
 
-      <div className="space-y-4 mb-16">
+      <div className="space-y-4">
         <a href={`mailto:${profile.email}`}
           className="flex items-center gap-4 p-5 rounded-xl border border-zinc-800 hover:border-violet-500/50 transition-colors group">
           <span className="text-zinc-500 font-mono text-sm">email</span>

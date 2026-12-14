@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { allProjects as projects } from "@/data/projects";
 import { ProjectCardImage } from "@/components/ui/ProjectCardImage";
+import { routing } from "@/i18n/routing";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export async function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return routing.locales.flatMap((locale) =>
+    projects.map((p) => ({ locale, slug: p.slug }))
+  );
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -17,14 +21,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectPage({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
+  const t = await getTranslations({ locale, namespace: "projects" });
+
   return (
     <main className="min-h-screen py-24 px-6 max-w-3xl mx-auto">
-      <a href="/projetos" className="text-zinc-500 hover:text-violet-400 text-sm font-mono mb-8 inline-block transition-colors">
-        ← Todos os projetos
+      <a href={`/${locale}/projetos`} className="text-zinc-500 hover:text-violet-400 text-sm font-mono mb-8 inline-block transition-colors">
+        ← {locale === "en" ? "All projects" : "Todos os projetos"}
       </a>
 
       <div className="rounded-xl mb-10 overflow-hidden">
@@ -48,7 +54,7 @@ export default async function ProjectPage({ params }: Props) {
         {project.liveUrl && (
           <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
             className="px-5 py-2.5 bg-violet-500 hover:bg-violet-600 text-white rounded-lg font-medium text-sm transition-colors">
-            Ver projeto ao vivo
+            {t("view_live")}
           </a>
         )}
         {project.githubUrl && (

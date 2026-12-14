@@ -1,4 +1,5 @@
-export type { Project, SkillGroup } from "../data/projects";
+export type { Project } from "../data/projects";
+export type { SkillGroup } from "../data/skills";
 
 export type NavItem = {
   label: string;

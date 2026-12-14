@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "title": "Jairo Roberto — UX Engineer",
+    "description": "UX Engineer with 20+ years of experience. Salesforce specialist, Design Systems, and AI-assisted development."
+  },
+  "nav": {
+    "about": "About",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "name": "Jairo Roberto",
+    "title": "UX Engineer",
+    "subtitle": "Design · Code · Artificial Intelligence",
+    "bio": "Experience designer and front-end developer with 20+ years building high-impact digital products. Salesforce specialist for the past 6 years, currently focused on AI-powered UX Engineering.",
+    "cta_projects": "View projects",
+    "cta_contact": "Get in touch",
+    "available": "Available for new projects"
+  },
+  "about": {
+    "title": "About",
+    "headline": "I turn complex ideas into simple, beautiful, functional interfaces.",
+    "bio_p1": "UX/UI Designer and Front-End Developer with over 20 years of experience building user-centered digital solutions. Expert at understanding business needs, architecting experiences, and delivering high-impact products.",
+    "bio_p2": "Over the past 6 years I've worked on Salesforce-based projects as UX/UI Designer, Consultant, Front-End Developer and Business Analyst — bridging business requirements with the best user experiences.",
+    "bio_p3": "Today my focus is on UX Engineering powered by AI — actively using Claude AI, Cursor, and v0 to accelerate design and development cycles without compromising experience quality.",
+    "certifications_title": "5× Salesforce Certified",
+    "certifications": [
+      "Platform Sharing and Visibility Architect (2026)",
+      "Platform User Experience Designer (2023)",
+      "Platform Foundations (2023)",
+      "Platform Developer I (2022)",
+      "Platform App Builder (2021)"
+    ],
+    "experience_title": "Experience",
+    "skills_title": "Skills"
+  },
+  "experience": [
+    {
+      "company": "OSF Digital",
+      "role": "Salesforce UX/UI Lead Designer",
+      "period": "Jan 2023 – Present",
+      "description": "Salesforce UX/UI specialist building digital solutions for mid and large enterprises, leading the design team."
+    },
+    {
+      "company": "Nescara",
+      "role": "Salesforce Consultant & UX/UI Specialist",
+      "period": "Jan 2021 – Aug 2022",
+      "description": "Consulting and experience design on the Salesforce platform for enterprise clients."
+    },
+    {
+      "company": "G3WEB",
+      "role": "UX/UI · Product Designer · Frontend",
+      "period": "Aug 2012 – Dec 2020",
+      "description": "Projects focused on simplicity, conversion, and scalable code. E-commerce, landing pages, CMSs, and mobile applications for clients including Renault, Unimed Play, BRMed, and Albert Expert."
+    },
+    {
+      "company": "InnoBench",
+      "role": "Co-founder · CMO · UX Designer",
+      "period": "Dec 2016 – Nov 2020",
+      "description": "Co-founded and led design and marketing for a technology startup in the Curitiba region."
+    },
+    {
+      "company": "FBITS eBusiness Partner",
+      "role": "Marketing Manager · UX/UI · Frontend",
+      "period": "Nov 2009 – Aug 2012",
+      "description": "Managed webdesign team, online campaigns, and e-commerce platform interfaces. Clients: The North Face Brazil, Persa Medallion, Anita Online."
+    },
+    {
+      "company": "Banco Votorantim",
+      "role": "UI Designer · Frontend · Flash Developer",
+      "period": "Jul 2007 – Oct 2009",
+      "description": "Interface architecture and design for hotsite and landing pages. User testing and design refinement."
+    }
+  ],
+  "skills": {
+    "ai": {
+      "category": "AI & Workflow",
+      "items": ["Claude AI", "Cursor", "v0 / Vercel AI", "Prompt Engineering for UX", "AI-assisted Development"]
+    },
+    "ux": {
+      "category": "UX / Design",
+      "items": ["Figma", "Design Systems", "Wireframe & Prototype", "User Journey", "Information Architecture", "SLDS"]
+    },
+    "frontend": {
+      "category": "Frontend",
+      "items": ["HTML5 / CSS3", "JavaScript", "TypeScript", "React", "Next.js", "TailwindCSS", "LWC / Aura"]
+    },
+    "salesforce": {
+      "category": "Salesforce",
+      "items": ["Experience Cloud", "Sales Cloud", "LWC", "Flows & Automation", "AMPScript", "SLDS"]
+    },
+    "tools": {
+      "category": "Tools",
+      "items": ["Figma", "Adobe Photoshop", "Illustrator", "VS Code", "Git", "Vercel", "MJML"]
+    },
+    "process": {
+      "category": "Process",
+      "items": ["Agile / Scrum", "Discovery", "Design Sprint", "Backend collaboration"]
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "A selection of design and frontend work.",
+    "filter_all": "All",
+    "filter_design": "Design",
+    "filter_frontend": "Frontend",
+    "filter_salesforce": "Salesforce",
+    "view_live": "View live",
+    "view_code": "View code",
+    "view_all": "View all projects"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Let's talk about your next project.",
+    "name_label": "Name",
+    "email_label": "Email",
+    "message_label": "Message",
+    "send": "Send message",
+    "or": "or reach me directly",
+    "linkedin": "LinkedIn",
+    "dribbble": "Dribbble"
+  },
+  "footer": {
+    "made_with": "Built with Next.js + AI",
+    "rights": "All rights reserved"
+  }
+}
