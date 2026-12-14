@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --accent: theme(colors.violet.500);
+}
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+::selection {
+  background-color: theme(colors.violet.500 / 30%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
