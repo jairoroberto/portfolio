@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ScrollReveal, ScrollRevealGroup } from "@/components/ui/ScrollReveal";
-import { CertBadges } from "@/components/ui/CertBadges";
+import { CertSection } from "@/components/ui/CertSection";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -51,9 +51,8 @@ export default async function AboutPage({ params }: Props) {
 
       {/* Salesforce certs */}
       <ScrollReveal delay={0.05}>
-        <section className="mb-16 p-6 rounded-xl border border-violet-500/20 bg-violet-500/5">
-          <h2 className="text-sm font-mono text-violet-400 mb-6">{t("certifications_title")}</h2>
-          <CertBadges />
+        <section className="mb-16">
+          <CertSection title={t("certifications_title")} />
         </section>
       </ScrollReveal>
 
