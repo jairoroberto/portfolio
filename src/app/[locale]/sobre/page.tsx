@@ -39,8 +39,8 @@ export default async function AboutPage({ params }: Props) {
             {locale === "en" ? "Who I am" : "Quem sou eu"}
           </p>
           <h1 className="text-4xl font-bold text-zinc-100 mb-4">{t("title")}</h1>
-          <p className="text-zinc-400 text-lg italic mb-10">{t("headline")}</p>
-          <div className="space-y-5 mb-16">
+          <p className="text-zinc-400 text-lg italic mb-10" style={{ fontFamily: "'Gotham Rounded', ui-sans-serif, sans-serif" }}>{t("headline")}</p>
+          <div className="space-y-5 mb-16" style={{ fontFamily: "'Gotham Rounded', ui-sans-serif, sans-serif" }}>
             <p className="text-zinc-300 leading-relaxed">{t("bio_p1")}</p>
             <p className="text-zinc-300 leading-relaxed">{t("bio_p2")}</p>
             <p className="text-zinc-300 leading-relaxed">{t("bio_p3")}</p>
@@ -54,7 +54,7 @@ export default async function AboutPage({ params }: Props) {
           <h2 className="text-sm font-mono text-violet-400 mb-4">{t("certifications_title")}</h2>
           <ul className="space-y-2">
             {certifications.map((cert: string) => (
-              <li key={cert} className="text-zinc-300 text-sm flex items-center gap-2">
+              <li key={cert} className="text-zinc-300 text-sm flex items-center gap-2" style={{ fontFamily: "'Gotham Rounded', ui-sans-serif, sans-serif" }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" />
                 {cert}
               </li>
