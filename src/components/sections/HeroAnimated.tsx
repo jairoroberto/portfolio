@@ -21,30 +21,13 @@ function SplitChars({ text }: { text: string }) {
   );
 }
 
-const TICKER_ITEMS = [
-  "Jairo Roberto", "·", "UX Engineer", "·",
-  "Design Systems", "·", "Claude AI", "·",
-  "Frontend", "·", "Salesforce", "·",
-];
-
 export function HeroAnimated() {
   const container = useRef<HTMLElement>(null);
-  const tickerTrackRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("hero");
   const locale = useLocale();
 
   useGSAP(
     () => {
-      // Continuous horizontal ticker loop
-      if (tickerTrackRef.current) {
-        gsap.to(tickerTrackRef.current, {
-          x: "-50%",
-          duration: 35,
-          ease: "none",
-          repeat: -1,
-        });
-      }
-
       // Main entrance timeline
       const tl = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.1 });
 
@@ -85,34 +68,6 @@ export function HeroAnimated() {
       ref={container}
       className="relative flex items-center min-h-screen overflow-hidden"
     >
-      {/* ── Decorative horizontal ticker ── */}
-      <div
-        className="absolute inset-x-0 top-1/2 -translate-y-1/2 pointer-events-none select-none overflow-hidden"
-        aria-hidden="true"
-      >
-        <div
-          ref={tickerTrackRef}
-          className="flex whitespace-nowrap"
-          style={{ willChange: "transform" }}
-        >
-          {[0, 1].map((set) =>
-            TICKER_ITEMS.map((item, i) => (
-              <span
-                key={`${set}-${i}`}
-                className={[
-                  "font-bold leading-none",
-                  item === "·"
-                    ? "text-violet-500/15 text-7xl md:text-9xl mx-4 md:mx-8"
-                    : "text-zinc-800/50 text-7xl md:text-9xl mx-6 md:mx-12",
-                ].join(" ")}
-              >
-                {item}
-              </span>
-            ))
-          )}
-        </div>
-      </div>
-
       {/* ── Main content ── */}
       <div className="relative z-10 max-w-6xl mx-auto px-6 w-full flex items-center gap-12 py-32">
         <div className="flex-1 flex flex-col justify-center">
