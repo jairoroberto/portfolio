@@ -141,8 +141,12 @@ export function Header() {
       <header className="fixed top-0 inset-x-0 z-50 border-b border-zinc-800/60 bg-zinc-950/80 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           {/* Logo */}
-          <Link href={`/${locale}`} className="font-semibold text-zinc-100 hover:text-violet-400 transition-colors">
-            {profile.name}
+          <Link
+            href={`/${locale}`}
+            className="font-semibold text-zinc-100 hover:text-violet-400 transition-colors tracking-wide"
+            style={{ fontFamily: "'Gotham Rounded', ui-sans-serif, sans-serif" }}
+          >
+            UX Engineer
           </Link>
 
           {/* Desktop nav */}
@@ -151,6 +155,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
+                style={{ fontFamily: "'Gotham Rounded', ui-sans-serif, sans-serif" }}
                 className={cn(
                   "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
                   pathname === item.href
@@ -214,6 +219,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
+              style={{ fontFamily: "'Gotham Rounded', ui-sans-serif, sans-serif" }}
               className={cn(
                 "mobile-nav-item px-4 py-3 rounded-xl text-base font-medium transition-colors",
                 pathname === item.href
