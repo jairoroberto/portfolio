@@ -62,7 +62,8 @@ export function HomeServices() {
   const sub = locale === "en" ? "Services" : "Serviços";
 
   return (
-    <section className="py-24 max-w-6xl mx-auto px-6">
+    <section className="relative z-10 bg-zinc-950 py-24">
+      <div className="max-w-6xl mx-auto px-6">
       <ScrollReveal className="mb-12">
         <p className="text-violet-400 font-mono text-sm mb-2 uppercase tracking-widest">{sub}</p>
         <h2 className="text-3xl font-bold text-zinc-100">{heading}</h2>
@@ -90,6 +91,7 @@ export function HomeServices() {
           </div>
         ))}
       </ScrollRevealGroup>
+      </div>
     </section>
   );
 }
@@ -148,7 +150,7 @@ export function HomeStats() {
   return (
     <section
       ref={container}
-      className="py-20 border-y border-zinc-800/60 bg-zinc-900/30"
+      className="relative z-10 py-20 border-y border-zinc-800/60 bg-zinc-950"
     >
       <div className="max-w-4xl mx-auto px-6 grid grid-cols-3 gap-6 text-center">
         {stats.map((s) => (
@@ -175,7 +177,7 @@ export function HomeCTA() {
   const btn = locale === "en" ? "Get in touch" : "Entrar em contato";
 
   return (
-    <section className="py-32">
+    <section className="relative z-10 bg-zinc-950 py-32 w-full">
       <ScrollReveal className="max-w-2xl mx-auto px-6 text-center">
         <div>
           <p className="text-violet-400 font-mono text-sm mb-4 uppercase tracking-widest">

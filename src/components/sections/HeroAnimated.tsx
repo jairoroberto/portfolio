@@ -23,11 +23,27 @@ function SplitChars({ text }: { text: string }) {
 
 export function HeroAnimated() {
   const container = useRef<HTMLElement>(null);
+  const bgRef     = useRef<HTMLDivElement>(null);
   const t = useTranslations("hero");
   const locale = useLocale();
 
   useGSAP(
     () => {
+      // Fixed bg: subtle Ken-Burns scale tied to scroll
+      gsap.fromTo(
+        bgRef.current,
+        { scale: 1 },
+        {
+          scale: 1.1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: container.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.5,
+          },
+        },
+      );
       // Main entrance timeline
       const tl = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.1 });
 
@@ -63,7 +79,33 @@ export function HeroAnimated() {
   );
 
   return (
-    <section ref={container} className="relative flex items-center min-h-screen overflow-hidden">
+    <section ref={container} className="relative flex items-center min-h-screen">
+      {/* ── Background image — fixed to viewport, scale on scroll ── */}
+      <div
+        ref={bgRef}
+        className="fixed inset-0"
+        style={{ zIndex: 0, willChange: "transform" }}
+      >
+        <Image
+          src="/images/hero-bg.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+      </div>
+
+      {/* ── Overlay ── */}
+      <div
+        className="fixed inset-0"
+        style={{
+          zIndex: 1,
+          background:
+            "linear-gradient(105deg, rgba(9,9,11,0.95) 0%, rgb(9 9 11 / 99%) 55%, rgba(9,9,11,0.80) 100%)",
+        }}
+      />
+
       {/* ── Main content ── */}
       <div className="relative z-10 max-w-6xl mx-auto px-6 w-full flex items-center gap-12 py-32">
         <div className="flex-1 flex flex-col justify-center">
@@ -124,7 +166,7 @@ export function FeaturedProjectsAnimated() {
   if (projects.length === 0) return null;
 
   return (
-    <section ref={container} className="relative py-24 overflow-hidden">
+    <section ref={container} className="relative z-10 py-24 overflow-hidden bg-zinc-950">
       {/* Atmospheric radial glow behind the slider */}
       <div
         className="proj-glow absolute inset-0 pointer-events-none"
