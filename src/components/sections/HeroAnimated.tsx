@@ -77,13 +77,6 @@ export function HeroAnimated() {
 
           <p className="hero-bio text-zinc-400 max-w-lg mb-8 leading-relaxed text-base md:text-lg">{t("bio")}</p>
 
-          {profile.availableForWork && (
-            <p className="hero-available text-emerald-400 text-xs font-mono mb-8 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              {t("available")}
-            </p>
-          )}
-
           <div className="flex gap-4 flex-wrap">
             <a href={`/${locale}/projetos`} className="hero-cta px-7 py-3.5 bg-violet-500 hover:bg-violet-600 text-white rounded-lg font-medium transition-colors">
               {t("cta_projects")}
