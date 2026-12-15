@@ -6,241 +6,211 @@ import { useLocale, useTranslations } from "next-intl";
 import { gsap, Draggable } from "@/lib/gsap";
 import type { Project } from "@/data/projects";
 
-const CARD_W = 300;
-const CARD_H = 340;
-const GAP = 24;
-const STEP = CARD_W + GAP;
-const AUTO_SPEED = 0.4; // px per ticker frame
+// ── Visual constants ──────────────────────────────────────────
+const CARD_W   = 260;
+const CARD_H   = 360;
+const STEP_PX  = 220;   // px between card centers (creates overlap)
+const ROT_Y    = 42;    // degrees of Y rotation per step
+const Z_DEPTH  = 180;   // px of Z recession per step
+const SCALE_F  = 0.13;  // scale reduction per step
+const OPACITY_F= 0.18;  // opacity reduction per step
+const AUTO_SPD = 0.003; // normalized offset per ticker frame
 
-function ProjectCard({ project, locale, label }: { project: Project; locale: string; label: string }) {
-  return (
-    <a
-      href={`/${locale}/projetos/${project.slug}`}
-      className="inf-card absolute top-0 group rounded-2xl overflow-hidden border border-zinc-800/80 bg-zinc-900 hover:border-violet-500/50 transition-colors duration-300 select-none"
-      style={{ width: CARD_W, height: CARD_H, willChange: "transform" }}
-      draggable={false}
-    >
-      {/* Cover image */}
-      <div className="relative w-full h-48 overflow-hidden bg-zinc-800">
-        <Image
-          src={project.coverImage}
-          alt={project.title}
-          fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-          draggable={false}
-          sizes="300px"
-        />
-        {/* Category badge */}
-        <span className="absolute top-3 left-3 text-[10px] font-mono px-2 py-1 rounded-full bg-zinc-950/80 text-violet-400 border border-violet-500/30 backdrop-blur-sm">
-          {project.category}
-        </span>
-      </div>
-
-      {/* Info */}
-      <div className="p-4">
-        <h4 className="text-sm font-semibold text-zinc-100 group-hover:text-violet-400 transition-colors mb-1 line-clamp-1">
-          {project.title}
-        </h4>
-        <p className="text-zinc-500 text-xs leading-relaxed mb-3 line-clamp-2">
-          {project.description}
-        </p>
-        <div className="flex flex-wrap gap-1.5">
-          {project.tags.slice(0, 3).map((tag) => (
-            <span key={tag} className="text-[10px] px-2 py-0.5 bg-zinc-800 text-zinc-400 rounded font-mono">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Hover glow */}
-      <div className="absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 ring-1 ring-violet-500/30" />
-    </a>
-  );
+function applyTransform(card: HTMLElement, norm: number) {
+  const abs = Math.abs(norm);
+  const isCentered = abs < 0.4;
+  gsap.set(card, {
+    x: norm * STEP_PX,
+    rotationY: -norm * ROT_Y,
+    z: -abs * Z_DEPTH,
+    scale: Math.max(0.6, 1 - abs * SCALE_F),
+    opacity: Math.max(0.2, 1 - abs * OPACITY_F),
+    zIndex: Math.round(100 - abs * 10),
+    // border glow on center card
+    "--glow": isCentered ? "1" : "0",
+  });
+  // border highlight via dataset flag (CSS handles it)
+  card.dataset.center = isCentered ? "true" : "false";
 }
 
 export function InfiniteCardSlider({ projects }: { projects: Project[] }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const locale = useLocale();
-  const t = useTranslations("projects");
+  const wrapRef  = useRef<HTMLDivElement>(null);
+  const locale   = useLocale();
+  const t        = useTranslations("projects");
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container || projects.length === 0) return;
+    const wrap = wrapRef.current;
+    if (!wrap || projects.length === 0) return;
 
-    const cards = gsap.utils.toArray<HTMLElement>(".inf-card", container);
-    const num = cards.length;
-    const totalWidth = num * STEP;
-    const halfTotal = totalWidth / 2;
+    const cards = gsap.utils.toArray<HTMLElement>(".inf-card", wrap);
+    const num   = cards.length;
+    const half  = num / 2;
+    const wrapNorm = gsap.utils.wrap(-half, half);
 
-    function getCenterX() {
-      return container!.offsetWidth / 2 - CARD_W / 2;
-    }
+    // Perspective on the viewport div (parent of cards)
+    gsap.set(wrap, { perspective: 1100 });
 
-    // Wrap range: centered on container
-    function makeWrap() {
-      const cx = getCenterX();
-      return gsap.utils.wrap(cx - halfTotal, cx + halfTotal);
-    }
-
-    let wrapX = makeWrap();
-
-    // Initial card positions (cards spread around center)
-    const mid = Math.floor(num / 2);
-    const xPos = cards.map((_, i) => wrapX(getCenterX() + (i - mid) * STEP));
-    cards.forEach((card, i) => gsap.set(card, { x: xPos[i] }));
-
-    // State
+    let offset     = 0;
     let isDragging = false;
-    let isHovered = false;
+    let isHovered  = false;
+    let snapTween: gsap.core.Tween | null = null;
 
-    // Auto-scroll ticker
+    function update() {
+      cards.forEach((card, i) => {
+        applyTransform(card, wrapNorm(i - offset));
+      });
+    }
+    update();
+
+    // Auto-scroll
     const tick = () => {
       if (isDragging || isHovered) return;
-      xPos.forEach((_, i) => {
-        xPos[i] = wrapX(xPos[i] - AUTO_SPEED);
-        gsap.set(cards[i], { x: xPos[i] });
-      });
+      offset += AUTO_SPD;
+      update();
     };
     gsap.ticker.add(tick);
 
-    // Hover pause
-    const onEnter = () => { isHovered = true; };
-    const onLeave = () => { isHovered = false; };
-    container.addEventListener("mouseenter", onEnter);
-    container.addEventListener("mouseleave", onLeave);
+    // Pause on hover
+    wrap.addEventListener("mouseenter", () => { isHovered = true; });
+    wrap.addEventListener("mouseleave", () => { isHovered = false; });
 
-    // Draggable proxy
+    // Drag
     const proxy = document.createElement("div");
     let lastX = 0;
 
     const [drg] = Draggable.create(proxy, {
       type: "x",
-      trigger: container,
+      trigger: wrap,
       onDragStart() {
+        snapTween?.kill();
         isDragging = true;
-        isHovered = true;
         lastX = this.x;
       },
       onDrag() {
         const delta = this.x - lastX;
         lastX = this.x;
-        xPos.forEach((_, i) => {
-          xPos[i] = wrapX(xPos[i] + delta);
-          gsap.set(cards[i], { x: xPos[i] });
-        });
+        offset -= delta / STEP_PX;
+        update();
       },
       onDragEnd() {
         isDragging = false;
-        isHovered = false;
-
-        // Snap to nearest card
-        const cx = getCenterX();
-        let minDist = Infinity;
-        let snapDelta = 0;
-        xPos.forEach((x) => {
-          const dist = Math.abs(x - cx);
-          if (dist < minDist) { minDist = dist; snapDelta = cx - x; }
-        });
-
-        const counter = { v: 0 };
-        let prev = 0;
-        gsap.to(counter, {
-          v: snapDelta,
-          duration: 0.5,
+        const target = { v: offset };
+        snapTween = gsap.to(target, {
+          v: Math.round(offset),
+          duration: 0.55,
           ease: "power3.out",
-          onUpdate() {
-            const delta = counter.v - prev;
-            prev = counter.v;
-            xPos.forEach((_, i) => {
-              xPos[i] = wrapX(xPos[i] + delta);
-              gsap.set(cards[i], { x: xPos[i] });
-            });
-          },
+          onUpdate() { offset = target.v; update(); },
         });
       },
     });
 
-    // Arrow navigation
-    const step = (dir: 1 | -1) => {
-      wrapX = makeWrap();
-      const cx = getCenterX();
-      const counter = { v: 0 };
-      let prev = 0;
-      gsap.to(counter, {
-        v: dir * STEP,
+    // Arrow nav
+    function navigate(dir: 1 | -1) {
+      snapTween?.kill();
+      const target = { v: offset };
+      snapTween = gsap.to(target, {
+        v: Math.round(offset) + dir,
         duration: 0.5,
         ease: "power3.inOut",
-        onUpdate() {
-          const delta = counter.v - prev;
-          prev = counter.v;
-          xPos.forEach((_, i) => {
-            xPos[i] = wrapX(xPos[i] + delta);
-            gsap.set(cards[i], { x: xPos[i] });
-          });
-        },
+        onUpdate() { offset = target.v; update(); },
       });
-    };
+    }
 
-    const btnPrev = container.parentElement?.querySelector(".slider-prev") as HTMLButtonElement | null;
-    const btnNext = container.parentElement?.querySelector(".slider-next") as HTMLButtonElement | null;
-    const handlePrev = () => step(1);
-    const handleNext = () => step(-1);
-    btnPrev?.addEventListener("click", handlePrev);
-    btnNext?.addEventListener("click", handleNext);
-
-    // Recalc on resize
-    const onResize = () => { wrapX = makeWrap(); };
-    window.addEventListener("resize", onResize);
+    const btnPrev = wrap.closest(".slider-root")?.querySelector(".slider-prev") as HTMLElement | null;
+    const btnNext = wrap.closest(".slider-root")?.querySelector(".slider-next") as HTMLElement | null;
+    const onPrev = () => navigate(-1);
+    const onNext = () => navigate(1);
+    btnPrev?.addEventListener("click", onPrev);
+    btnNext?.addEventListener("click", onNext);
 
     return () => {
       gsap.ticker.remove(tick);
       drg.kill();
       proxy.remove();
-      container.removeEventListener("mouseenter", onEnter);
-      container.removeEventListener("mouseleave", onLeave);
-      btnPrev?.removeEventListener("click", handlePrev);
-      btnNext?.removeEventListener("click", handleNext);
-      window.removeEventListener("resize", onResize);
+      snapTween?.kill();
+      btnPrev?.removeEventListener("click", onPrev);
+      btnNext?.removeEventListener("click", onNext);
     };
-  }, [projects, locale]);
+  }, [projects]);
 
   return (
-    <div className="relative">
-      {/* Slider viewport */}
+    <div className="slider-root relative select-none">
+      {/* 3D viewport */}
       <div
-        ref={containerRef}
-        className="relative overflow-hidden cursor-grab active:cursor-grabbing touch-none"
-        style={{ height: CARD_H }}
+        ref={wrapRef}
+        className="relative cursor-grab active:cursor-grabbing touch-none overflow-hidden"
+        style={{ height: CARD_H + 48 }}
       >
-        {/* Fade edges */}
-        <div className="absolute inset-y-0 left-0 w-16 z-10 bg-gradient-to-r from-zinc-950 to-transparent pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-16 z-10 bg-gradient-to-l from-zinc-950 to-transparent pointer-events-none" />
-
         {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} locale={locale} label={t("view_live")} />
+          <a
+            key={project.slug}
+            href={`/${locale}/projetos/${project.slug}`}
+            draggable={false}
+            data-center="false"
+            className="inf-card absolute top-6 left-1/2 rounded-2xl overflow-hidden bg-zinc-900
+                       border border-zinc-800 transition-[border-color,box-shadow] duration-300
+                       data-[center=true]:border-violet-500/60 data-[center=true]:shadow-[0_0_40px_rgba(139,92,246,0.25)]"
+            style={{ width: CARD_W, height: CARD_H, marginLeft: -CARD_W / 2, willChange: "transform" }}
+          >
+            {/* Cover image */}
+            <div className="relative w-full h-48 overflow-hidden bg-zinc-800">
+              <Image
+                src={project.coverImage}
+                alt={project.title}
+                fill
+                className="object-cover"
+                draggable={false}
+                sizes="260px"
+              />
+              <span className="absolute top-3 left-3 text-[10px] font-mono px-2 py-1 rounded-full
+                               bg-zinc-950/80 text-violet-400 border border-violet-500/30 backdrop-blur-sm">
+                {project.category}
+              </span>
+            </div>
+
+            {/* Text */}
+            <div className="p-4">
+              <h4 className="text-sm font-semibold text-zinc-100 mb-1 line-clamp-1">
+                {project.title}
+              </h4>
+              <p className="text-zinc-500 text-xs leading-relaxed mb-3 line-clamp-2">
+                {project.description}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {project.tags.slice(0, 3).map((tag) => (
+                  <span key={tag} className="text-[10px] px-2 py-0.5 bg-zinc-800 text-zinc-400 rounded font-mono">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </a>
         ))}
       </div>
 
       {/* Controls */}
-      <div className="flex items-center justify-center gap-4 mt-6">
+      <div className="flex items-center justify-center gap-6 mt-4">
         <button
-          className="slider-prev w-10 h-10 rounded-full border border-zinc-700 text-zinc-400 hover:border-violet-500/60 hover:text-violet-400 transition-colors flex items-center justify-center"
-          aria-label="Previous"
+          className="slider-prev w-10 h-10 rounded-full border border-zinc-700 text-zinc-400
+                     hover:border-violet-500/60 hover:text-violet-400 transition-colors flex items-center justify-center"
+          aria-label="Anterior"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M10 3L5 8L10 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </button>
+
         <a
           href={`/${locale}/projetos`}
-          className="text-sm text-violet-400 hover:text-violet-300 font-medium transition-colors font-mono"
+          className="text-sm text-violet-400 hover:text-violet-300 font-medium font-mono transition-colors"
         >
           {t("view_all")} →
         </a>
+
         <button
-          className="slider-next w-10 h-10 rounded-full border border-zinc-700 text-zinc-400 hover:border-violet-500/60 hover:text-violet-400 transition-colors flex items-center justify-center"
-          aria-label="Next"
+          className="slider-next w-10 h-10 rounded-full border border-zinc-700 text-zinc-400
+                     hover:border-violet-500/60 hover:text-violet-400 transition-colors flex items-center justify-center"
+          aria-label="Próximo"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M6 3L11 8L6 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
