@@ -7,7 +7,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { gsap } from "@/lib/gsap";
 import { profile } from "@/data/profile";
 import { featuredProjects } from "@/data/projects";
-import { ProjectCardImage } from "@/components/ui/ProjectCardImage";
+import { InfiniteCardSlider } from "@/components/ui/InfiniteCardSlider";
 
 function SplitChars({ text }: { text: string }) {
   return (
@@ -133,19 +133,17 @@ export function HeroAnimated() {
 export function FeaturedProjectsAnimated() {
   const container = useRef<HTMLElement>(null);
   const t = useTranslations("projects");
-  const locale = useLocale();
 
   useGSAP(
     () => {
-      gsap.from(".project-card", {
-        y: 50,
+      gsap.from(".slider-section-header", {
+        y: 30,
         opacity: 0,
         duration: 0.6,
-        stagger: 0.1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: container.current,
-          start: "top 80%",
+          start: "top 85%",
         },
       });
     },
@@ -155,38 +153,12 @@ export function FeaturedProjectsAnimated() {
   if (featuredProjects.length === 0) return null;
 
   return (
-    <section ref={container} className="py-24 px-6 max-w-6xl mx-auto">
-      <h3 className="text-sm font-mono text-violet-400 mb-2">{t("subtitle")}</h3>
-      <h2 className="text-3xl font-bold text-zinc-100 mb-12">{t("title")}</h2>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {featuredProjects.map((project) => (
-          <a
-            key={project.slug}
-            href={`/${locale}/projetos/${project.slug}`}
-            className="project-card group block rounded-xl overflow-hidden border border-zinc-800 hover:border-violet-500/50 transition-colors"
-          >
-            <ProjectCardImage project={project} />
-            <div className="p-5">
-              <h4 className="font-semibold text-zinc-100 group-hover:text-violet-400 transition-colors mb-2">
-                {project.title}
-              </h4>
-              <p className="text-zinc-400 text-sm mb-4 line-clamp-2">{project.description}</p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.slice(0, 3).map((tag) => (
-                  <span key={tag} className="text-xs px-2 py-1 bg-zinc-800 text-zinc-400 rounded-md font-mono">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </a>
-        ))}
+    <section ref={container} className="py-24">
+      <div className="max-w-6xl mx-auto px-6 mb-10">
+        <h3 className="slider-section-header text-sm font-mono text-violet-400 mb-2">{t("subtitle")}</h3>
+        <h2 className="slider-section-header text-3xl font-bold text-zinc-100">{t("title")}</h2>
       </div>
-      <div className="mt-10 text-center">
-        <a href={`/${locale}/projetos`} className="text-violet-400 hover:text-violet-300 font-medium transition-colors">
-          {t("view_all")} →
-        </a>
-      </div>
+      <InfiniteCardSlider projects={featuredProjects} />
     </section>
   );
 }
