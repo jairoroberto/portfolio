@@ -14,7 +14,6 @@ const ROT_Y     = 32;     // degrees of Y rotation per step
 const Z_DEPTH   = 240;    // px of Z recession per step
 const SCALE_F   = 0.08;   // scale reduction per step (subtle — keep cards readable)
 const OPACITY_F = 0.14;   // opacity reduction per step
-const AUTO_SPD  = 0.003;  // normalized units per ticker frame
 
 function applyTransform(card: HTMLElement, norm: number) {
   const abs = Math.abs(norm);
@@ -48,25 +47,12 @@ export function InfiniteCardSlider({ projects }: { projects: Project[] }) {
 
     let offset     = 0;
     let isDragging = false;
-    let isHovered  = false;
     let snapTween: gsap.core.Tween | null = null;
 
     function update() {
       cards.forEach((card, i) => applyTransform(card, wrapNorm(i - offset)));
     }
     update();
-
-    // Auto-scroll
-    const tick = () => {
-      if (isDragging || isHovered) return;
-      offset += AUTO_SPD;
-      update();
-    };
-    gsap.ticker.add(tick);
-
-    // Pause on hover
-    wrap.addEventListener("mouseenter", () => { isHovered = true; });
-    wrap.addEventListener("mouseleave", () => { isHovered = false; });
 
     // Drag via invisible proxy element
     const proxy = document.createElement("div");
@@ -119,7 +105,6 @@ export function InfiniteCardSlider({ projects }: { projects: Project[] }) {
     btnNext?.addEventListener("click", onNext);
 
     return () => {
-      gsap.ticker.remove(tick);
       drg.kill();
       proxy.remove();
       snapTween?.kill();
