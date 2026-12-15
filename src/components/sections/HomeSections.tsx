@@ -171,9 +171,6 @@ export function HomeStats() {
 export function HomeCTA() {
   const locale = useLocale() as "pt-br" | "en";
   const heading = locale === "en" ? "Ready to work together?" : "Pronto para trabalhar juntos?";
-  const sub = locale === "en"
-    ? "Let's talk about your project. I'm available for freelance and full-time roles."
-    : "Vamos conversar sobre o seu projeto. Disponível para freela e oportunidades CLT.";
   const btn = locale === "en" ? "Get in touch" : "Entrar em contato";
 
   return (
@@ -183,8 +180,7 @@ export function HomeCTA() {
           <p className="text-violet-400 font-mono text-sm mb-4 uppercase tracking-widest">
             {locale === "en" ? "Contact" : "Contato"}
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-100 mb-4">{heading}</h2>
-          <p className="text-zinc-400 mb-10 leading-relaxed">{sub}</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-zinc-100 mb-10">{heading}</h2>
           <Link
             href={`/${locale}/contato`}
             className="inline-flex items-center gap-2 px-8 py-4 bg-violet-500 hover:bg-violet-600
