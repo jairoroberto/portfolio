@@ -67,9 +67,9 @@ export function HeroAnimated() {
       {/* ── Main content ── */}
       <div className="relative z-10 max-w-6xl mx-auto px-6 w-full flex items-center gap-12 py-32">
         <div className="flex-1 flex flex-col justify-center">
-          <p className="hero-eyebrow text-violet-400 font-mono text-sm mb-6 tracking-widest uppercase">{t("greeting")}</p>
+          <p className="hero-eyebrow text-violet-400 font-mono text-lg mb-6 tracking-widest uppercase">{t("greeting")}</p>
 
-          <h1 className="hero-name text-5xl sm:text-6xl md:text-8xl font-bold text-zinc-100 mb-4 leading-[1.05] tracking-tight overflow-hidden">
+          <h1 className="hero-name text-4xl sm:text-5xl md:text-8xl text-zinc-100 mb-4 leading-[1.05] tracking-tight overflow-hidden">
             <SplitChars text={profile.name} />
           </h1>
 
@@ -123,12 +123,7 @@ export function FeaturedProjectsAnimated() {
       // Subtitle fades up
       tl.from(".proj-subtitle", { y: 20, opacity: 0, duration: 0.5, ease: "power3.out" })
         // Title sweeps in with clip-path (same as hero title)
-        .fromTo(
-          ".proj-title",
-          { clipPath: "inset(0 100% 0 0)" },
-          { clipPath: "inset(0 0% 0 0)", duration: 0.65, ease: "power3.inOut" },
-          "-=0.1",
-        );
+        .fromTo(".proj-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.65, ease: "power3.inOut" }, "-=0.1");
     },
     { scope: container },
   );
@@ -141,8 +136,7 @@ export function FeaturedProjectsAnimated() {
       <div
         className="proj-glow absolute inset-0 pointer-events-none"
         style={{
-          background:
-            "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(139,92,246,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(139,92,246,0.07) 0%, transparent 70%)",
         }}
       />
 
