@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { gsap, Draggable } from "@/lib/gsap";
+import { gsap, Draggable, ScrollTrigger } from "@/lib/gsap";
 import type { Project } from "@/data/projects";
 
 // ── Visual constants (match GSAP infinite-card-slider demo) ──────
@@ -53,6 +53,22 @@ export function InfiniteCardSlider({ projects }: { projects: Project[] }) {
       cards.forEach((card, i) => applyTransform(card, wrapNorm(i - offset)));
     }
     update();
+
+    // Entry animation: cards fly up from below, staggering from center outward
+    gsap.set(cards, { y: 70 });
+    ScrollTrigger.create({
+      trigger: wrap,
+      start: "top 82%",
+      once: true,
+      onEnter: () => {
+        gsap.to(cards, {
+          y: 0,
+          duration: 0.85,
+          ease: "power3.out",
+          stagger: { amount: 0.45, from: "center" },
+        });
+      },
+    });
 
     // Drag via invisible proxy element
     const proxy = document.createElement("div");

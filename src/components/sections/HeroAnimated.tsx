@@ -112,16 +112,23 @@ export function FeaturedProjectsAnimated() {
 
   useGSAP(
     () => {
-      gsap.from(".slider-section-header", {
-        y: 30,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
+      const tl = gsap.timeline({
         scrollTrigger: {
           trigger: container.current,
           start: "top 85%",
+          toggleActions: "play none none none",
         },
       });
+
+      // Subtitle fades up
+      tl.from(".proj-subtitle", { y: 20, opacity: 0, duration: 0.5, ease: "power3.out" })
+        // Title sweeps in with clip-path (same as hero title)
+        .fromTo(
+          ".proj-title",
+          { clipPath: "inset(0 100% 0 0)" },
+          { clipPath: "inset(0 0% 0 0)", duration: 0.65, ease: "power3.inOut" },
+          "-=0.1",
+        );
     },
     { scope: container },
   );
@@ -129,10 +136,19 @@ export function FeaturedProjectsAnimated() {
   if (projects.length === 0) return null;
 
   return (
-    <section ref={container} className="py-24">
-      <div className="max-w-6xl mx-auto px-6 mb-10">
-        <h3 className="slider-section-header text-sm font-mono text-violet-400 mb-2">{t("subtitle")}</h3>
-        <h2 className="slider-section-header text-3xl font-bold text-zinc-100">{t("title")}</h2>
+    <section ref={container} className="relative py-24 overflow-hidden">
+      {/* Atmospheric radial glow behind the slider */}
+      <div
+        className="proj-glow absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(139,92,246,0.07) 0%, transparent 70%)",
+        }}
+      />
+
+      <div className="relative max-w-6xl mx-auto px-6 mb-10">
+        <p className="proj-subtitle text-sm font-mono text-violet-400 mb-2">{t("subtitle")}</p>
+        <h2 className="proj-title text-3xl font-bold text-zinc-100">{t("title")}</h2>
       </div>
       <InfiniteCardSlider projects={projects} />
     </section>
