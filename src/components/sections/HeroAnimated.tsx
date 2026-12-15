@@ -69,7 +69,7 @@ export function HeroAnimated() {
         <div className="flex-1 flex flex-col justify-center">
           <p className="hero-eyebrow text-violet-400 font-mono text-sm mb-6 tracking-widest uppercase">{t("greeting")}</p>
 
-          <h1 className="hero-name text-6xl sm:text-6xl md:text-8xl font-bold text-zinc-100 mb-4 leading-[1.05] tracking-tight overflow-hidden">
+          <h1 className="hero-name text-5xl sm:text-6xl md:text-8xl font-bold text-zinc-100 mb-4 leading-[1.05] tracking-tight overflow-hidden">
             <SplitChars text={profile.name} />
           </h1>
 
