@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { useTranslations, useLocale } from "next-intl";
 import { gsap } from "@/lib/gsap";
 import { profile } from "@/data/profile";
-import { featuredProjects } from "@/data/projects";
+import { projects } from "@/data/projects";
 import { InfiniteCardSlider } from "@/components/ui/InfiniteCardSlider";
 
 function SplitChars({ text }: { text: string }) {
@@ -150,7 +150,7 @@ export function FeaturedProjectsAnimated() {
     { scope: container },
   );
 
-  if (featuredProjects.length === 0) return null;
+  if (projects.length === 0) return null;
 
   return (
     <section ref={container} className="py-24">
@@ -158,7 +158,7 @@ export function FeaturedProjectsAnimated() {
         <h3 className="slider-section-header text-sm font-mono text-violet-400 mb-2">{t("subtitle")}</h3>
         <h2 className="slider-section-header text-3xl font-bold text-zinc-100">{t("title")}</h2>
       </div>
-      <InfiniteCardSlider projects={featuredProjects} />
+      <InfiniteCardSlider projects={projects} />
     </section>
   );
 }
