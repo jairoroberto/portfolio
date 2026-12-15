@@ -176,7 +176,7 @@ export function InfiniteCardSlider({ projects }: { projects: Project[] }) {
             </div>
 
             {/* Text */}
-            <div className="p-4 flex flex-col h-[180px]">
+            <div className="p-4 flex flex-col h-45">
               <h4 className="text-sm font-semibold text-zinc-100 mb-1.5 line-clamp-1">
                 {project.title}
               </h4>

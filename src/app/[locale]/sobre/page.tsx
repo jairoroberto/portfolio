@@ -55,7 +55,7 @@ export default async function AboutPage({ params }: Props) {
           <ul className="space-y-2">
             {certifications.map((cert: string) => (
               <li key={cert} className="text-zinc-300 text-sm flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-violet-400 flex-shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" />
                 {cert}
               </li>
             ))}
