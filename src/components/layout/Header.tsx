@@ -43,29 +43,31 @@ function FlagEN() {
 
 function HamburgerIcon({ open }: { open: boolean }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <span
-        className="block absolute h-0.5 bg-zinc-100 transition-all duration-300 origin-center"
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"
+      style={{ overflow: "visible" }}>
+      <rect
+        x="1" y="5" width="20" height="2" rx="1" fill="#f4f4f5"
         style={{
-          width: 20, left: 1,
-          top: open ? 11 : 6,
-          transform: open ? "rotate(45deg)" : "none",
+          transition: "transform 0.3s ease",
+          transformOrigin: "11px 6px",
+          transform: open ? "translateY(5px) rotate(45deg)" : "none",
         }}
       />
-      <span
-        className="block absolute h-0.5 bg-zinc-100 transition-all duration-300"
+      <rect
+        x="1" y="10" width="20" height="2" rx="1" fill="#f4f4f5"
         style={{
-          width: 20, left: 1, top: 11,
+          transition: "opacity 0.2s ease, transform 0.3s ease",
+          transformOrigin: "11px 11px",
           opacity: open ? 0 : 1,
           transform: open ? "scaleX(0)" : "scaleX(1)",
         }}
       />
-      <span
-        className="block absolute h-0.5 bg-zinc-100 transition-all duration-300 origin-center"
+      <rect
+        x="1" y="15" width="20" height="2" rx="1" fill="#f4f4f5"
         style={{
-          width: 20, left: 1,
-          top: open ? 11 : 16,
-          transform: open ? "rotate(-45deg)" : "none",
+          transition: "transform 0.3s ease",
+          transformOrigin: "11px 16px",
+          transform: open ? "translateY(-5px) rotate(-45deg)" : "none",
         }}
       />
     </svg>
@@ -183,7 +185,7 @@ export function Header() {
 
             <button
               onClick={() => setOpen((v) => !v)}
-              className="relative w-10 h-10 flex items-center justify-center rounded-lg hover:bg-zinc-800 transition-colors"
+              className="relative w-10 h-10 flex items-center justify-center rounded-lg text-zinc-100 hover:bg-zinc-800/60 transition-colors"
               aria-label={open ? "Fechar menu" : "Abrir menu"}
               aria-expanded={open}
             >
