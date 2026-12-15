@@ -101,7 +101,7 @@ const stats = [
   { value: 20,  suffix: "+", label: { "pt-br": "anos de experiência", en: "years of experience" } },
   { value: 100, suffix: "+", label: { "pt-br": "projetos entregues", en: "projects delivered" } },
   { value: 5,   suffix: "",  label: { "pt-br": "certificações Salesforce", en: "Salesforce certifications" } },
-  { value: 7,   suffix: "+", label: { "pt-br": "anos em UX & Design", en: "years in UX & Design" } },
+  { value: 6,   suffix: "+", label: { "pt-br": "anos em projetos Salesforce", en: "years in Salesforce projects" } },
 ];
 
 export function HomeStats() {
