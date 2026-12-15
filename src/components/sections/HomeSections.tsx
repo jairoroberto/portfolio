@@ -72,9 +72,9 @@ export function HomeServices() {
 
       <ScrollRevealGroup stagger={0.12} className="grid md:grid-cols-3 gap-6">
         {services.map((s) => (
-          <BorderBeam key={s.key} size="md" colorVariant="ocean" strength={0.45} theme="dark">
+          <BorderBeam key={s.key} size="md" colorVariant="ocean" strength={0.45} theme="dark" className="h-full">
             <div
-              className="p-6 rounded-2xl border border-zinc-800 bg-zinc-900/50
+              className="h-full p-6 rounded-2xl border border-zinc-800 bg-zinc-900/50
                          hover:border-violet-500/40 hover:bg-zinc-900 transition-colors group"
             >
               <div className="text-violet-400 mb-5 group-hover:text-violet-300 transition-colors">
