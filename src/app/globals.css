@@ -6,7 +6,7 @@
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
+  --font-mono: "Gotham Rounded", ui-sans-serif, sans-serif;
 }
 
 ::selection {
