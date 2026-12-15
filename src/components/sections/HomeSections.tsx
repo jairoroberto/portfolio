@@ -98,9 +98,10 @@ export function HomeServices() {
 
 // ── 2. Stats — numbers that count up ────────────────────────────
 const stats = [
-  { value: 10, suffix: "+", label: { "pt-br": "anos de experiência", en: "years of experience" } },
-  { value: 50, suffix: "+", label: { "pt-br": "projetos entregues", en: "projects delivered" } },
-  { value: 5,  suffix: "",  label: { "pt-br": "certificações Salesforce", en: "Salesforce certifications" } },
+  { value: 20,  suffix: "+", label: { "pt-br": "anos de experiência", en: "years of experience" } },
+  { value: 100, suffix: "+", label: { "pt-br": "projetos entregues", en: "projects delivered" } },
+  { value: 5,   suffix: "",  label: { "pt-br": "certificações Salesforce", en: "Salesforce certifications" } },
+  { value: 7,   suffix: "+", label: { "pt-br": "anos em UX & Design", en: "years in UX & Design" } },
 ];
 
 export function HomeStats() {
@@ -152,7 +153,7 @@ export function HomeStats() {
       ref={container}
       className="relative z-10 py-20 border-y border-zinc-800/60 bg-zinc-950"
     >
-      <div className="max-w-4xl mx-auto px-6 grid grid-cols-3 gap-6 text-center">
+      <div className="max-w-4xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
         {stats.map((s) => (
           <div key={s.label["pt-br"]} className="stat-item">
             <p className="text-5xl md:text-6xl font-bold text-zinc-100 mb-2 font-mono tracking-tight">

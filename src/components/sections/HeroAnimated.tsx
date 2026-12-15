@@ -117,7 +117,7 @@ export function HeroAnimated() {
 
           <h2 className="hero-title text-2xl sm:text-3xl md:text-4xl text-violet-400 font-mono mb-8">{t("title")}</h2>
 
-          <p className="hero-bio text-zinc-400 max-w-lg mb-8 leading-relaxed text-base md:text-lg">{t("bio")}</p>
+          <p className="hero-bio text-zinc-400 max-w-lg mb-8 leading-relaxed text-base md:text-lg" style={{ fontFamily: "'Gotham Rounded', ui-sans-serif, sans-serif" }}>{t("bio")}</p>
 
           <div className="flex gap-4 flex-wrap">
             <a href={`/${locale}/projetos`} className="hero-cta px-7 py-3.5 bg-violet-500 hover:bg-violet-600 text-white rounded-lg font-medium transition-colors">
