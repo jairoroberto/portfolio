@@ -9,6 +9,37 @@ import { BorderBeam } from "border-beam"
 import { beamVariant } from "@/components/sections/HomeSections"
 import type { Project } from "@/data/projects"
 
+// ── Tag color classification ──────────────────────────────────────
+const tagColors: Record<string, string> = {
+  // Salesforce platform — sky blue
+  "Experience Cloud":      "bg-sky-500/15 border-sky-500/30 text-sky-300",
+  "Marketing Cloud":       "bg-sky-500/15 border-sky-500/30 text-sky-300",
+  "AMP Script":            "bg-sky-500/15 border-sky-500/30 text-sky-300",
+  "Territórios Salesforce":"bg-sky-500/15 border-sky-500/30 text-sky-300",
+  "WebToLead":             "bg-sky-500/15 border-sky-500/30 text-sky-300",
+  "B2B":                   "bg-sky-500/15 border-sky-500/30 text-sky-300",
+  // Salesforce dev — emerald
+  "LWC":                   "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
+  "SLDS":                  "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
+  "Apex":                  "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
+  "Frontend CSS":          "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
+  // Design tools — violet
+  "Figma":                 "bg-violet-500/15 border-violet-500/30 text-violet-300",
+  "Adobe XD":              "bg-violet-500/15 border-violet-500/30 text-violet-300",
+  "Sketch App":            "bg-violet-500/15 border-violet-500/30 text-violet-300",
+  // Mobile — pink
+  "App Mobile":            "bg-pink-500/15 border-pink-500/30 text-pink-300",
+  // Web / landing — amber
+  "Landing Page":          "bg-amber-500/15 border-amber-500/30 text-amber-300",
+  // Backend — orange
+  "PHP":                   "bg-orange-500/15 border-orange-500/30 text-orange-300",
+  "MySQL":                 "bg-orange-500/15 border-orange-500/30 text-orange-300",
+};
+
+function tagClass(tag: string) {
+  return tagColors[tag] ?? "bg-zinc-800 border-zinc-700/80 text-zinc-400";
+}
+
 // ── Adapted CircuitBoard SVG (cult-ui) ──────────────────────────
 function CircuitBoard() {
   const id = useId()
@@ -301,7 +332,7 @@ function SFCard({ project, locale, index }: { project: Project; locale: string; 
         {/* Tags */}
         <div className="flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
-            <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 border border-zinc-700/80 text-zinc-400 font-mono">
+            <span key={tag} className={`text-[10px] px-2 py-0.5 rounded-full border font-mono ${tagClass(tag)}`}>
               {tag}
             </span>
           ))}
