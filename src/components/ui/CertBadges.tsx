@@ -67,30 +67,19 @@ export function CertBadges() {
   );
 
   return (
-    <div
-      ref={container}
-      className="grid grid-cols-3 sm:grid-cols-5 gap-4"
-    >
+    <div ref={container} className="grid grid-cols-3 sm:grid-cols-5 gap-4">
       {certs.map((cert) => (
-        <div
-          key={cert.slug}
-          className="cert-card flex flex-col items-center gap-3 group"
-        >
-          <div className="relative w-full aspect-square max-w-[120px] mx-auto
+        <div key={cert.slug} className="cert-card flex flex-col items-center gap-3 group">
+          <div
+            className="relative w-full aspect-square max-w-[90px] mx-auto
                           rounded-2xl overflow-hidden
                           transition-transform duration-300 group-hover:scale-105
-                          drop-shadow-[0_4px_24px_rgba(139,92,246,0.15)]">
-            <Image
-              src={cert.image}
-              alt={cert.name}
-              fill
-              sizes="120px"
-              className="object-contain"
-            />
+                          drop-shadow-[0_4px_24px_rgba(139,92,246,0.15)]"
+          >
+            <Image src={cert.image} alt={cert.name} fill sizes="90px" className="object-contain" />
           </div>
           <div className="text-center">
-            <p className="text-zinc-300 text-[11px] leading-tight font-medium line-clamp-2"
-               style={{ fontFamily: "'Gotham Rounded', ui-sans-serif, sans-serif" }}>
+            <p className="text-zinc-300 text-[11px] leading-tight font-medium line-clamp-2" style={{ fontFamily: "'Gotham Rounded', ui-sans-serif, sans-serif" }}>
               {cert.name}
             </p>
             <p className="text-violet-400 font-mono text-[10px] mt-1">{cert.year}</p>
