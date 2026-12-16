@@ -32,7 +32,7 @@ export default async function AboutPage({ params }: Props) {
   const certifications = t.raw("certifications") as string[];
 
   return (
-    <main className="min-h-screen py-24 px-6 max-w-3xl mx-auto">
+    <main className="min-h-screen py-24 px-6 max-w-6xl mx-auto">
       {/* Header */}
       <ScrollReveal>
         <div>
