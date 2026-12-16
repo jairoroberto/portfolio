@@ -8,6 +8,20 @@ import { gsap } from "@/lib/gsap";
 import { BorderBeam } from "border-beam";
 import { ScrollReveal, ScrollRevealGroup } from "@/components/ui/ScrollReveal";
 
+// Beam variants cycled across sequential cards
+const beamVariants = [
+  { colorVariant: "ocean",    strength: 0.45 },
+  { colorVariant: "sunset",   strength: 0.50 },
+  { colorVariant: "colorful", strength: 0.38 },
+  { colorVariant: "ocean",    strength: 0.42 },
+  { colorVariant: "sunset",   strength: 0.44 },
+  { colorVariant: "colorful", strength: 0.40 },
+] as const;
+
+export function beamVariant(i: number) {
+  return beamVariants[i % beamVariants.length];
+}
+
 // ── 1. What I Do — 3 service cards ──────────────────────────────
 const services = [
   {
@@ -71,8 +85,8 @@ export function HomeServices() {
       </ScrollReveal>
 
       <ScrollRevealGroup stagger={0.12} className="grid md:grid-cols-3 gap-6">
-        {services.map((s) => (
-          <BorderBeam key={s.key} size="md" colorVariant="ocean" strength={0.45} theme="dark" className="h-full">
+        {services.map((s, i) => (
+          <BorderBeam key={s.key} size="md" {...beamVariant(i)} theme="dark" className="h-full">
             <div
               className="h-full p-6 rounded-2xl border border-zinc-800 bg-zinc-900/50
                          hover:border-violet-500/40 hover:bg-zinc-900 transition-colors group"

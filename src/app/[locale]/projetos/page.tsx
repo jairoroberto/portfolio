@@ -37,8 +37,8 @@ export default async function ProjectsPage({ params }: Props) {
           <h2 className="text-xl font-semibold text-zinc-100 mb-8">Design & Frontend</h2>
         </ScrollReveal>
         <ScrollRevealGroup stagger={0.07} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <ProjectCardBeam key={project.slug} project={project} locale={locale} />
+          {projects.map((project, i) => (
+            <ProjectCardBeam key={project.slug} project={project} locale={locale} index={i} />
           ))}
         </ScrollRevealGroup>
       </section>

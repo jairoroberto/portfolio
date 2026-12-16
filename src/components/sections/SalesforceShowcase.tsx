@@ -6,6 +6,7 @@ import Link from "next/link"
 import { useLocale } from "next-intl"
 import { gsap, ScrollTrigger } from "@/lib/gsap"
 import { BorderBeam } from "border-beam"
+import { beamVariant } from "@/components/sections/HomeSections"
 import type { Project } from "@/data/projects"
 
 // ── Adapted CircuitBoard SVG (cult-ui) ──────────────────────────
@@ -256,12 +257,9 @@ function CircuitBoard() {
 }
 
 // ── SF Project Card ───────────────────────────────────────────────
-function SFCard({ project, locale }: { project: Project; locale: string }) {
-  const beamColors: Record<number, string> = { 0: "rgba(0,161,224,0.15)", 1: "rgba(52,211,153,0.15)", 2: "rgba(139,92,246,0.15)", 3: "rgba(0,161,224,0.15)", 4: "rgba(52,211,153,0.15)", 5: "rgba(139,92,246,0.15)" }
-  const idx = [0, 1, 2, 3, 4, 5].findIndex(() => true) // placeholder, actual index set below
-  void idx
+function SFCard({ project, locale, index }: { project: Project; locale: string; index: number }) {
   return (
-    <BorderBeam size="md" colorVariant="ocean" strength={0.4} theme="dark" className="h-full">
+    <BorderBeam size="md" {...beamVariant(index)} theme="dark" className="h-full">
       <Link
         href={`/${locale}/projetos/${project.slug}`}
         className="h-full flex flex-col p-5 rounded-xl border border-zinc-800 bg-zinc-900/80
@@ -341,9 +339,9 @@ export function SalesforceShowcase({ projects }: { projects: Project[] }) {
     <div ref={container}>
       <CircuitBoard />
       <div className="-mt-4 relative z-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {projects.map((p) => (
+        {projects.map((p, i) => (
           <div key={p.slug} className="sf-card-wrap h-full">
-            <SFCard project={p} locale={locale} />
+            <SFCard project={p} locale={locale} index={i} />
           </div>
         ))}
       </div>

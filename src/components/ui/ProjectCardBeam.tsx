@@ -2,11 +2,12 @@
 
 import { BorderBeam } from "border-beam";
 import { ProjectCardImage } from "@/components/ui/ProjectCardImage";
+import { beamVariant } from "@/components/sections/HomeSections";
 import type { Project } from "@/data/projects";
 
-export function ProjectCardBeam({ project, locale }: { project: Project; locale: string }) {
+export function ProjectCardBeam({ project, locale, index = 0 }: { project: Project; locale: string; index?: number }) {
   return (
-    <BorderBeam size="md" colorVariant="ocean" strength={0.4} theme="dark">
+    <BorderBeam size="md" {...beamVariant(index)} theme="dark">
       <a
         href={`/${locale}/projetos/${project.slug}`}
         className="group block rounded-xl overflow-hidden border border-zinc-800 hover:border-violet-500/50 transition-colors"
