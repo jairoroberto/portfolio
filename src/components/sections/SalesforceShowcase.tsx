@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useRef, useEffect } from "react"
+import { useId, useRef, useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { useLocale } from "next-intl"
@@ -258,10 +258,13 @@ function CircuitBoard() {
 
 // ── SF Project Card ───────────────────────────────────────────────
 function SFCard({ project, locale, index }: { project: Project; locale: string; index: number }) {
+  const [hovered, setHovered] = useState(false)
   return (
-    <BorderBeam size="md" {...beamVariant(index)} theme="dark" className="h-full">
+    <BorderBeam size="md" {...beamVariant(index)} theme="dark" className="h-full" active={hovered}>
       <Link
         href={`/${locale}/projetos/${project.slug}`}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
         className="h-full flex flex-col p-5 rounded-xl border border-zinc-800 bg-zinc-900/80
                    hover:border-sky-500/40 hover:bg-zinc-900 transition-colors group overflow-hidden relative"
       >
