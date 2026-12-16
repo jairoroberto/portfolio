@@ -110,24 +110,60 @@ export const projects: Project[] = [
 // --- Salesforce ---
 // Adicione aqui seus projetos Salesforce (Experience Cloud, LWC, Flows, etc.)
 export const salesforceProjects: Project[] = [
-  // {
-  //   title: "Experience Cloud — Portal do Cliente",
-  //   slug: "experience-cloud-portal-cliente",
-  //   description: "Portal self-service construído no Salesforce Experience Cloud.",
-  //   tags: ["Salesforce", "Experience Cloud", "LWC", "CSS"],
-  //   coverImage: "/projects/sf-portal-cliente.jpg",
-  //   featured: true,
-  //   category: "salesforce",
-  // },
-  // {
-  //   title: "Lightning Web Component — Dashboard",
-  //   slug: "lwc-dashboard",
-  //   description: "Componente de dashboard customizado com LWC e integração via Apex.",
-  //   tags: ["Salesforce", "LWC", "Apex", "JavaScript"],
-  //   coverImage: "/projects/sf-lwc-dashboard.jpg",
-  //   featured: false,
-  //   category: "salesforce",
-  // },
+  {
+    title: "Intelbras",
+    slug: "sf-intelbras",
+    description: "Consultor Salesforce, UX/UI e FrontEnd, Discovery para a maior fabricante de tecnologia do Brasil.",
+    tags: ["Experience Cloud", "AMP Script", "Marketing Cloud"],
+    coverImage: "/images/certs/logo-placeholder.svg",
+    featured: true,
+    category: "salesforce",
+  },
+  {
+    title: "iFood",
+    slug: "sf-ifood",
+    description: "Design de visão para o Time de Vendas — mapeamento de territórios e fluxos de CRM.",
+    tags: ["Sketch App", "Territórios Salesforce"],
+    coverImage: "/images/certs/logo-placeholder.svg",
+    featured: true,
+    category: "salesforce",
+  },
+  {
+    title: "Lavoro App",
+    slug: "sf-lavoro",
+    description: "Aplicativo mobile de vendas para equipe de campo com integração Salesforce.",
+    tags: ["Adobe XD", "App Mobile", "LWC", "SLDS", "Frontend CSS"],
+    coverImage: "/images/certs/logo-placeholder.svg",
+    featured: false,
+    category: "salesforce",
+  },
+  {
+    title: "Albert Einstein",
+    slug: "sf-einstein",
+    description: "App Mobile Online e Offline para profissionais de saúde do Hospital Albert Einstein.",
+    tags: ["Figma", "App Mobile", "Landing Page"],
+    coverImage: "/images/certs/logo-placeholder.svg",
+    featured: false,
+    category: "salesforce",
+  },
+  {
+    title: "Cooxupé Shop",
+    slug: "sf-cooxupe",
+    description: "Storefront B2B Salesforce para a maior cooperativa de café do mundo.",
+    tags: ["B2B", "LWC", "SLDS", "Frontend CSS"],
+    coverImage: "/images/certs/logo-placeholder.svg",
+    featured: false,
+    category: "salesforce",
+  },
+  {
+    title: "Hospital do Amor",
+    slug: "sf-hospital-amor",
+    description: "Página de captura de leads integrada ao Salesforce via WebToLead.",
+    tags: ["Landing Page", "WebToLead", "PHP", "MySQL"],
+    coverImage: "/images/certs/logo-placeholder.svg",
+    featured: false,
+    category: "salesforce",
+  },
 ];
 
 export const allProjects = [...projects, ...salesforceProjects];

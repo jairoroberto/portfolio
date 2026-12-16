@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { projects, salesforceProjects } from "@/data/projects";
 import { ProjectCardBeam } from "@/components/ui/ProjectCardBeam";
+import { SalesforceShowcase } from "@/components/sections/SalesforceShowcase";
 import { ScrollReveal, ScrollRevealGroup } from "@/components/ui/ScrollReveal";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -43,25 +44,19 @@ export default async function ProjectsPage({ params }: Props) {
       </section>
 
       {/* Salesforce */}
-      <ScrollReveal>
-        <section>
-          <h2 className="text-xl font-semibold text-zinc-100 mb-2">Salesforce</h2>
-          <p className="text-zinc-500 text-sm mb-8 font-mono">Experience Cloud · LWC · Flows</p>
-          {salesforceProjects.length > 0 ? (
-            <ScrollRevealGroup stagger={0.07} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {salesforceProjects.map((project) => (
-                <ProjectCardBeam key={project.slug} project={project} locale={locale} />
-              ))}
-            </ScrollRevealGroup>
-          ) : (
-            <div className="border border-dashed border-zinc-700 rounded-xl p-10 text-center">
-              <p className="text-zinc-500 text-sm font-mono">
-                {locale === "en" ? "Salesforce projects coming soon" : "Projetos Salesforce em breve"}
-              </p>
-            </div>
-          )}
-        </section>
-      </ScrollReveal>
+      <section>
+        <ScrollReveal>
+          <div className="mb-8">
+            <h2 className="text-xl font-semibold text-zinc-100 mb-1">Salesforce</h2>
+            <p className="text-zinc-500 text-sm font-mono">
+              {locale === "en"
+                ? "Developer · AMPScript · Consultant · UX/UI"
+                : "Developer · AMPScript · Consultor · UX/UI"}
+            </p>
+          </div>
+        </ScrollReveal>
+        <SalesforceShowcase projects={salesforceProjects} />
+      </section>
     </main>
   );
 }
