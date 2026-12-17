@@ -94,10 +94,9 @@ export function ContactForm({ locale }: { locale: string }) {
   }
 
   return (
-    <>
+    <div className="w-full">
       <Toaster theme="dark" />
-      <div className="w-full">
-        {/* Form card */}
+      {/* Form card */}
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8 mb-8">
           <h2 className="text-lg font-semibold text-zinc-100 mb-1">
             {isEn ? "Send a message" : "Envie uma mensagem"}
@@ -253,7 +252,6 @@ export function ContactForm({ locale }: { locale: string }) {
             <span className="text-zinc-400 group-hover:text-violet-400 transition-colors text-sm">in/jairoroberto</span>
           </a>
         </div>
-      </div>
-    </>
+    </div>
   )
 }

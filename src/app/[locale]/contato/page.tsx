@@ -27,24 +27,23 @@ export default async function ContactPage({ params }: Props) {
         <ContactForm locale={locale} />
 
         {/* Col 2 — globe (desktop only) */}
-        <div className="hidden lg:block relative overflow-hidden" style={{ height: "100%" }}>
-          {/* Globe scaled wider so dome appears taller relative to column */}
-          <div style={{ width: "150%", marginLeft: "-25%" }}>
+        <div className="hidden lg:flex items-start justify-center pt-8">
+          <div className="relative w-full max-w-sm overflow-hidden">
             <DeployGlobe
               accentColor="#8b5cf6"
               duration={4.5}
               nodes={TRIANGLE_NODES}
             />
-          </div>
 
-          {/* Bottom fade — fades dome into page background */}
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0"
-            style={{
-              height: "40%",
-              background: "linear-gradient(to bottom, transparent, #09090b)",
-            }}
-          />
+            {/* Bottom fade — fades dome into page background */}
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0"
+              style={{
+                height: "30%",
+                background: "linear-gradient(to bottom, transparent, #09090b)",
+              }}
+            />
+          </div>
         </div>
 
       </div>
