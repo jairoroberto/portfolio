@@ -327,7 +327,9 @@ function SFCard({ project, locale, index }: { project: Project; locale: string; 
         </div>
 
         {/* Description */}
-        <p className="text-zinc-400 text-xs leading-relaxed mb-4 flex-1 line-clamp-3">{project.description}</p>
+        <p className="text-zinc-400 text-xs leading-relaxed mb-4 flex-1 line-clamp-3">
+          {locale === "en" && project.descriptionEn ? project.descriptionEn : project.description}
+        </p>
 
         {/* Tags */}
         <div className="flex flex-wrap gap-1.5">

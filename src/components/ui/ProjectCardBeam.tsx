@@ -17,7 +17,9 @@ export function ProjectCardBeam({ project, locale, index = 0 }: { project: Proje
           <h2 className="font-semibold text-zinc-100 group-hover:text-violet-400 transition-colors mb-2">
             {project.title}
           </h2>
-          <p className="text-zinc-400 text-sm mb-4 line-clamp-2">{project.description}</p>
+          <p className="text-zinc-400 text-sm mb-4 line-clamp-2">
+            {locale === "en" && project.descriptionEn ? project.descriptionEn : project.description}
+          </p>
           <div className="flex flex-wrap gap-2">
             {project.tags.slice(0, 3).map((tag) => (
               <span key={tag} className="text-xs px-2 py-1 bg-zinc-800 text-zinc-400 rounded-md font-mono">
