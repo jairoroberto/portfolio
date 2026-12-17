@@ -48,6 +48,15 @@ const DEFAULT_NODES: DeployNode[] = [
   { id: "n6", trajectory: [[2,0],[2,1]] },
 ]
 
+export const TRIANGLE_NODES: DeployNode[] = [
+  { id: "n1", trajectory: [[3,0],[3,1],[3,2],[3,3]],     icon: "triangle" },
+  { id: "n2", trajectory: [[-3,0],[-3,1],[-3,2],[-3,3],[-3,4]], icon: "triangle" },
+  { id: "n3", trajectory: [[1,0],[1,1],[1,2]],            icon: "triangle" },
+  { id: "n4", trajectory: [[-1,0],[-1,1],[-2,1]],         icon: "triangle" },
+  { id: "n5", trajectory: [[0,0],[0,1],[0,2],[0,3],[-1,3]], icon: "triangle" },
+  { id: "n6", trajectory: [[2,0],[2,1]],                  icon: "triangle" },
+]
+
 function meridianA(index: number, radius: number) {
   return radius * Math.sin((Math.abs(index) / 4) * (Math.PI / 2)) * Math.sign(index)
 }
