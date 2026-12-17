@@ -20,34 +20,33 @@ export default async function ContactPage({ params }: Props) {
       <p className="text-violet-400 font-mono text-sm mb-2">{t("subtitle")}</p>
       <h1 className="text-4xl font-bold text-zinc-100 mb-12">{t("title")}</h1>
 
+      {/* 1 row × 2 columns — form left, globe right, top-aligned */}
       <div className="grid lg:grid-cols-2 gap-16 items-start">
-        {/* Left — form */}
+
+        {/* Col 1 — form */}
         <ContactForm locale={locale} />
 
-        {/* Right — globe */}
-        <div className="hidden lg:flex flex-col items-center justify-start">
-          {/* Globe is 130% wide so it fills vertically; sides clip via overflow-hidden */}
-          <div className="relative w-full overflow-hidden" style={{ aspectRatio: "1 / 0.9" }}>
-            <div className="absolute inset-0 flex items-start justify-center">
-              <div style={{ width: "140%", marginLeft: "-20%" }}>
-                <DeployGlobe
-                  accentColor="#8b5cf6"
-                  duration={4.5}
-                  nodes={TRIANGLE_NODES}
-                />
-              </div>
-            </div>
-
-            {/* Bottom gradient — fades globe into background */}
-            <div
-              className="pointer-events-none absolute inset-x-0 bottom-0"
-              style={{
-                height: "45%",
-                background: "linear-gradient(to bottom, transparent, #09090b 85%)",
-              }}
+        {/* Col 2 — globe (desktop only) */}
+        <div className="hidden lg:block relative overflow-hidden" style={{ height: "100%" }}>
+          {/* Globe scaled wider so dome appears taller relative to column */}
+          <div style={{ width: "150%", marginLeft: "-25%" }}>
+            <DeployGlobe
+              accentColor="#8b5cf6"
+              duration={4.5}
+              nodes={TRIANGLE_NODES}
             />
           </div>
+
+          {/* Bottom fade — fades dome into page background */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0"
+            style={{
+              height: "40%",
+              background: "linear-gradient(to bottom, transparent, #09090b)",
+            }}
+          />
         </div>
+
       </div>
     </main>
   );
