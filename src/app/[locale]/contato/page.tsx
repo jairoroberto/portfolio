@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ContactForm } from "@/components/ui/ContactForm";
+import { ContactForm, EmailIcon, LinkedInIcon } from "@/components/ui/ContactForm";
 import { DeployGlobe, TRIANGLE_NODES } from "@/components/ui/deploy-globe";
+import { profile } from "@/data/profile";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -26,8 +27,8 @@ export default async function ContactPage({ params }: Props) {
         {/* Col 1 — form */}
         <ContactForm locale={locale} />
 
-        {/* Col 2 — globe (desktop only) */}
-        <div className="hidden lg:flex items-start justify-center pt-8">
+        {/* Col 2 — globe + contact buttons (desktop only) */}
+        <div className="hidden lg:flex flex-col items-center pt-8">
           <div className="relative w-full max-w-sm overflow-hidden">
             <DeployGlobe
               accentColor="#8b5cf6"
@@ -43,6 +44,35 @@ export default async function ContactPage({ params }: Props) {
                 background: "linear-gradient(to bottom, transparent, #09090b)",
               }}
             />
+          </div>
+
+          {/* Contact buttons */}
+          <div className="w-full max-w-sm flex flex-col gap-3 -mt-4">
+            <a
+              href={`mailto:${profile.email}`}
+              className="flex items-center gap-3 px-4 py-3 rounded-xl border border-zinc-800 bg-zinc-900/60 hover:border-sky-500/40 hover:bg-zinc-900 transition-colors group"
+            >
+              <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-sky-500/10 text-sky-400 group-hover:bg-sky-500/20 transition-colors shrink-0">
+                <EmailIcon />
+              </span>
+              <span className="text-sm text-zinc-300 group-hover:text-zinc-100 transition-colors">
+                {profile.email}
+              </span>
+            </a>
+
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 px-4 py-3 rounded-xl border border-zinc-800 bg-zinc-900/60 hover:border-blue-500/40 hover:bg-zinc-900 transition-colors group"
+            >
+              <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-500/10 text-blue-400 group-hover:bg-blue-500/20 transition-colors shrink-0">
+                <LinkedInIcon />
+              </span>
+              <span className="text-sm text-zinc-300 group-hover:text-zinc-100 transition-colors">
+                in/jairoroberto
+              </span>
+            </a>
           </div>
         </div>
 

@@ -4,7 +4,6 @@ import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast, Toaster } from "sonner"
 import * as z from "zod"
-import { profile } from "@/data/profile"
 
 // ── Phone mask (BR) ───────────────────────────────────────────────
 function maskPhone(value: string) {
@@ -16,7 +15,7 @@ function maskPhone(value: string) {
 }
 
 // ── Icons ─────────────────────────────────────────────────────────
-function LinkedInIcon(props: React.SVGProps<SVGSVGElement>) {
+export function LinkedInIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 750 850" fill="currentColor" {...props}>
       <path d="M165 90q0 35-21 59t-62 24q-37 0-59-24T0 95q0-35 23-61T83 8t60 24t22 58M0 750h165V214H0zm560-528q-32 0-57 8t-45 21t-33 27t-21 27h-4l-9-70H243q0 34 2 74t2 86v355h165V457q0-12 1-22t3-19q4-11 11-23t16-21t22-16t29-6q44 0 64 32t19 83v285h165V445q0-57-14-99t-38-70t-58-41t-72-13"/>
@@ -24,7 +23,7 @@ function LinkedInIcon(props: React.SVGProps<SVGSVGElement>) {
   )
 }
 
-function EmailIcon(props: React.SVGProps<SVGSVGElement>) {
+export function EmailIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 750 750" fill="currentColor" {...props}>
       <path d="M695 1q20 0 33 13t13 33v464q0 19-13 32t-33 14H46q-19 0-32-14T0 511V47q0-19 14-33T46 1zm-53 97q2-1 2-3t-3-1H101q-2 0-3 1t1 3l259 172q13 10 25 0z"/>
@@ -231,26 +230,6 @@ export function ContactForm({ locale }: { locale: string }) {
               {isEn ? "Send message" : "Enviar mensagem"}
             </button>
           </div>
-        </div>
-
-        {/* Contact links */}
-        <div className="space-y-6">
-          <a
-            href={`mailto:${profile.email}`}
-            className="flex items-center gap-3 px-2 py-2 group"
-          >
-            <EmailIcon className="text-zinc-500 group-hover:text-violet-400 transition-colors shrink-0" />
-            <span className="text-zinc-400 group-hover:text-violet-400 transition-colors text-sm">{profile.email}</span>
-          </a>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 px-2 py-2 group"
-          >
-            <LinkedInIcon className="text-zinc-500 group-hover:text-violet-400 transition-colors shrink-0" />
-            <span className="text-zinc-400 group-hover:text-violet-400 transition-colors text-sm">in/jairoroberto</span>
-          </a>
         </div>
     </div>
   )
