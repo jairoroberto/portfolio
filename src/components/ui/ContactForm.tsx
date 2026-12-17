@@ -96,7 +96,7 @@ export function ContactForm({ locale }: { locale: string }) {
   return (
     <>
       <Toaster theme="dark" />
-      <div className="w-full max-w-lg">
+      <div className="w-full">
         {/* Form card */}
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8 mb-8">
           <h2 className="text-lg font-semibold text-zinc-100 mb-1">
@@ -235,22 +235,22 @@ export function ContactForm({ locale }: { locale: string }) {
         </div>
 
         {/* Contact links */}
-        <div className="space-y-3">
+        <div className="space-y-6">
           <a
             href={`mailto:${profile.email}`}
-            className="flex items-center gap-3 px-5 py-3.5 rounded-xl border border-zinc-800 bg-zinc-900/40 hover:border-violet-500/50 hover:bg-zinc-900 transition-colors group"
+            className="flex items-center gap-3 px-2 py-2 group"
           >
             <EmailIcon className="text-zinc-500 group-hover:text-violet-400 transition-colors shrink-0" />
-            <span className="text-zinc-300 group-hover:text-violet-400 transition-colors text-sm">{profile.email}</span>
+            <span className="text-zinc-400 group-hover:text-violet-400 transition-colors text-sm">{profile.email}</span>
           </a>
           <a
             href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 px-5 py-3.5 rounded-xl border border-zinc-800 bg-zinc-900/40 hover:border-violet-500/50 hover:bg-zinc-900 transition-colors group"
+            className="flex items-center gap-3 px-2 py-2 group"
           >
             <LinkedInIcon className="text-zinc-500 group-hover:text-violet-400 transition-colors shrink-0" />
-            <span className="text-zinc-300 group-hover:text-violet-400 transition-colors text-sm">in/jairoroberto</span>
+            <span className="text-zinc-400 group-hover:text-violet-400 transition-colors text-sm">in/jairoroberto</span>
           </a>
         </div>
       </div>

@@ -197,7 +197,7 @@ export function DeployGlobe({ status = "deployed", nodes = DEFAULT_NODES, accent
       className={cn("relative flex w-full flex-col items-center justify-center", className)}
       style={{ "--globe-bg": "#09090b", "--globe-dot": "#a1a1aa", "--globe-wire": "#3f3f46", "--globe-error": "#EF4444" } as React.CSSProperties}
     >
-      <svg aria-hidden="true" className="h-auto w-full" key={animationKey} style={{ overflow: "visible", maxWidth: 800 }} viewBox={`-1 -1 ${width + 2} ${height + 2}`}>
+      <svg aria-hidden="true" className="h-auto w-full" key={animationKey} style={{ overflow: "visible" }} viewBox={`-1 -1 ${width + 2} ${height + 2}`}>
         <GlobeWireframe cx={cx} cy={cy} radius={radius} wireColor={wireColor} />
         {status !== "error" && nodeData.map((node) => (
           <DeployPath accent={accent} duration={duration} id={`${node.id}-${animationKey}`} key={`p-${node.id}-${animationKey}`} pathD={node.pathD} waypoints={node.waypoints} />
