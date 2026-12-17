@@ -47,7 +47,7 @@ export default async function ContactPage({ params }: Props) {
           </div>
 
           {/* Contact buttons */}
-          <div className="w-full max-w-sm flex flex-col gap-3 -mt-4">
+          <div className="w-full max-w-sm flex flex-col gap-3 mt-8">
             <a
               href={`mailto:${profile.email}`}
               className="flex items-center gap-3 px-4 py-3 rounded-xl border border-zinc-800 bg-zinc-900/60 hover:border-sky-500/40 hover:bg-zinc-900 transition-colors group"
