@@ -2,7 +2,7 @@ export const profile = {
   name: "Jairo Roberto",
   title: "UX Engineer",
   titleFull: "UX Engineer — Design · Code · AI",
-  email: "jairorob@gmail.com",
+  email: "jairo@uxengineer.uk",
   linkedin: "https://www.linkedin.com/in/jairoroberto/",
   dribbble: "https://dribbble.com/jairorob",
   github: "https://github.com/jairoroberto",
