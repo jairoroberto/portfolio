@@ -28,9 +28,9 @@ export async function POST(req: Request) {
     from: FROM,
     to: [TO],
     replyTo: email,
-    subject: `Novo contato pelo portfólio — ${name}`,
+    subject: `Contato pelo site uxengineer.uk — ${name}`,
     html: `
-      <h2>Novo contato pelo portfólio</h2>
+      <h2>Contato pelo site uxengineer.uk</h2>
       <p><strong>Nome:</strong> ${name}</p>
       <p><strong>E-mail:</strong> ${email}</p>
       <p><strong>Telefone:</strong> ${phone}</p>
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
       <p>${message.replace(/\n/g, "<br>")}</p>
     `,
     text: [
-      "Novo contato pelo portfólio",
+      "Contato pelo site uxengineer.uk",
       "",
       `Nome: ${name}`,
       `E-mail: ${email}`,
