@@ -81,15 +81,31 @@ export function ContactForm({ locale }: { locale: string }) {
     defaultValues: { name: "", email: "", phone: "", message: "" },
   })
 
-  function onSubmit(data: FormData) {
-    console.log({ ...data, phone: data.phone.replace(/\D/g, "") })
-    toast.success(isEn ? "Message sent!" : "Mensagem enviada!", {
-      description: isEn
-        ? "I'll get back to you soon."
-        : "Entrarei em contato em breve.",
-      position: "bottom-right",
-    })
-    form.reset()
+  async function onSubmit(data: FormData) {
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, phone: data.phone.replace(/\D/g, "") }),
+      })
+
+      if (!res.ok) throw new Error()
+
+      toast.success(isEn ? "Message sent!" : "Mensagem enviada!", {
+        description: isEn
+          ? "I'll get back to you soon."
+          : "Entrarei em contato em breve.",
+        position: "bottom-right",
+      })
+      form.reset()
+    } catch {
+      toast.error(isEn ? "Something went wrong" : "Algo deu errado", {
+        description: isEn
+          ? "Please try again or email me directly."
+          : "Tente novamente ou me envie um e-mail diretamente.",
+        position: "bottom-right",
+      })
+    }
   }
 
   return (
@@ -225,9 +241,12 @@ export function ContactForm({ locale }: { locale: string }) {
             <button
               type="submit"
               form="contact-form"
-              className="flex-1 px-5 py-2 rounded-lg bg-violet-500 hover:bg-violet-600 text-white text-sm font-medium transition-colors"
+              disabled={form.formState.isSubmitting}
+              className="flex-1 px-5 py-2 rounded-lg bg-violet-500 hover:bg-violet-600 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-medium transition-colors"
             >
-              {isEn ? "Send message" : "Enviar mensagem"}
+              {form.formState.isSubmitting
+                ? (isEn ? "Sending…" : "Enviando…")
+                : (isEn ? "Send message" : "Enviar mensagem")}
             </button>
           </div>
         </div>
