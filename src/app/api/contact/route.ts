@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import * as z from "zod";
 
-const FROM = process.env.CONTACT_FROM_EMAIL || "Portfolio <contato@uxengineer.uk>";
+const FROM = process.env.CONTACT_FROM_EMAIL || "UXEngineer Form <contato@uxengineer.uk>";
 const TO = process.env.CONTACT_TO_EMAIL || "jairo@uxengineer.uk";
 
 const schema = z.object({
