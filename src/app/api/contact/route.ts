@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import * as z from "zod";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const FROM = process.env.CONTACT_FROM_EMAIL || "Portfolio <contato@uxengineer.uk>";
 const TO = process.env.CONTACT_TO_EMAIL || "jairo@uxengineer.uk";
 
@@ -23,6 +21,8 @@ export async function POST(req: Request) {
   }
 
   const { name, email, phone, message } = parsed.data;
+
+  const resend = new Resend(process.env.RESEND_API_KEY);
 
   const { data, error } = await resend.emails.send({
     from: FROM,
