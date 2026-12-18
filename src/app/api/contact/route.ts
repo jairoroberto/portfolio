@@ -37,6 +37,16 @@ export async function POST(req: Request) {
       <p><strong>Mensagem:</strong></p>
       <p>${message.replace(/\n/g, "<br>")}</p>
     `,
+    text: [
+      "Novo contato pelo portfólio",
+      "",
+      `Nome: ${name}`,
+      `E-mail: ${email}`,
+      `Telefone: ${phone}`,
+      "",
+      "Mensagem:",
+      message,
+    ].join("\n"),
   });
 
   if (error) {
