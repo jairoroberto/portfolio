@@ -5,7 +5,7 @@ import * as z from "zod";
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const FROM = process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>";
-const TO = process.env.CONTACT_TO_EMAIL || "jairorob@gmail.com";
+const TO = process.env.CONTACT_TO_EMAIL || "jairo@uxengineer.uk";
 
 const schema = z.object({
   name: z.string().min(3).max(100),
